@@ -45,6 +45,11 @@ def main():
             if asteroid.detect_collision(player) == True:
                 print("Game over!")
                 return pygame.QUIT
+        for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.detect_collision(shot) == True:
+                    shot.kill()
+                    asteroid.kill()
         pygame.display.flip()
         dt = clock.tick(60)/1000
     
